@@ -715,9 +715,14 @@
     });
     document.title = META[LANG].title;
     if (metaDesc) metaDesc.setAttribute('content', META[LANG].desc);
-    // 윈터캠프 배너는 한글 글 하나로 연결한다.
+    // 윈터캠프 배너는 언어별 글로 보낸다.
+    const nonKo = (LANG !== 'ko');
     const enrolBanner = document.getElementById('enrolBanner');
-    if (enrolBanner) enrolBanner.href = '/blog/winter-camp-2026.html';
+    if (enrolBanner) enrolBanner.href = (LANG === 'zh')
+      ? '/blog/winter-camp-2026-zh.html'
+      : nonKo
+        ? '/blog/winter-camp-2026-en.html'
+        : '/blog/winter-camp-2026.html';
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
     try { localStorage.setItem('jc-lang', LANG); } catch (e) {}
     window.__renderReviews && window.__renderReviews();   // 후기 라벨 다시
