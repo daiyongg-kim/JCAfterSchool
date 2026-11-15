@@ -308,13 +308,13 @@
 
 <main id="main">
 <div class="wrap">
-  <a class="campbanner enrolbanner" id="enrolBanner" href="/blog/fall-2026-afterschool-registration.html" data-i18n-aria="enrolBanner" aria-label="2026 가을 방과후 모집 안내 보기">
+  <a class="campbanner enrolbanner" id="enrolBanner" href="/blog/winter-camp-2026.html" data-i18n-aria="enrolBanner" aria-label="2026 JC 윈터캠프 안내 보기">
     <div class="cb-body">
-      <span class="cb-badge" data-i18n="enrolBadge">🍂 FALL 2026 · 절찬리 모집 중</span>
-      <h2 data-i18n="enrolTitle">학교 픽업부터 돌봄 · 간식 · 숙제 · 학습까지</h2>
-      <p data-i18n="enrolSub">Kinder–Grade 7 · 소수정예 · 학기 중 등록도 가능합니다</p>
+      <span class="cb-badge" data-i18n="enrolBadge">❄️ 2026 WINTER CAMP · 선착순 등록</span>
+      <h2 data-i18n="enrolTitle">2026 JC 윈터캠프 · 킨더 ~ Grade 6 데이 캠프</h2>
+      <p data-i18n="enrolSub">12월 21일~31일 · 영어·수학 + 현장체험 · 한식 점심 무료 · 8:30~6:00</p>
     </div>
-    <span class="cb-cta" data-i18n="enrolCta">모집 안내 보기 →</span>
+    <span class="cb-cta" data-i18n="enrolCta">캠프 안내 보기 →</span>
   </a>
 </div>
 <div class="wrap">
@@ -535,10 +535,10 @@
     stripT2: `Care`, stripD2: `Always with a teacher`,
     stripT3: `Snacks`, stripD3: `Warm, every day`,
     stripT4: `Grades`, stripD4: `Math·Science·English`,
-    enrolBadge: `🍂 FALL 2026 · Now enrolling`,
-    enrolTitle: `School pickup, care, snacks, homework & learning`,
-    enrolSub: `Kinder–Grade 7 · Small groups · Mid-term enrolment welcome`,
-    enrolCta: `See registration guide →`,
+    enrolBadge: `❄️ 2026 WINTER CAMP · First come, first served`,
+    enrolTitle: `2026 JC Winter Camp · Kinder – Grade 6 day camp`,
+    enrolSub: `Dec 21–31 · English & math + field trips · Korean lunch free · 8:30–6:00`,
+    enrolCta: `See camp details →`,
     progTitle: `Leave them with us — grades too.`,
     progSub: `Care is the foundation. Academics come built in.`,
     c1tag: `★ Signature Program`, c1h: `After School Care`,
@@ -591,7 +591,7 @@
   };
   const EN_ARIA = {
     logoHome: `JC After School home`, mainMenu: `Main menu`, langGroup: `Language`,
-    enrolBanner: `View the Fall 2026 after-school registration guide`,
+    enrolBanner: `View the 2026 JC Winter Camp details`,
     heroArt: `Space for a photo of children being cared for at the center`,
     stripAria: `4 reasons to choose JC After School`, statsAria: `Trust indicators`, adultNoteAria: `Adult language courses`,
   };
@@ -614,10 +614,10 @@
     stripT2: `托管`, stripD2: `全程有老师看护`,
     stripT3: `点心`, stripD3: `每天温热供应`,
     stripT4: `成绩`, stripD4: `数学·科学·英文`,
-    enrolBadge: `🍂 2026 秋季 · 火热报名中`,
-    enrolTitle: `学校接送、托管、点心、作业与学习`,
-    enrolSub: `幼儿园–7年级 · 小班制 · 学期中亦可插班`,
-    enrolCta: `查看报名指南 →`,
+    enrolBadge: `❄️ 2026 冬令营 · 先到先得`,
+    enrolTitle: `2026 JC 冬令营 · Kinder–Grade 6 日间营`,
+    enrolSub: `12月21日–31日 · 英语数学+实地体验 · 免费韩式午餐 · 8:30–6:00`,
+    enrolCta: `查看营地详情 →`,
     progTitle: `交给我们 — 连成绩一起。`,
     progSub: `托管是基础，学习本就包含在内。`,
     c1tag: `★ 招牌课程`, c1h: `课后托管`,
@@ -670,7 +670,7 @@
   };
   const ZH_ARIA = {
     logoHome: `JC 课后学堂 首页`, mainMenu: `主菜单`, langGroup: `语言`,
-    enrolBanner: `查看 2026 秋季课后班报名指南`,
+    enrolBanner: `查看 2026 JC 冬令营详情`,
     heroArt: `中心内照顾孩子的照片位置`,
     stripAria: `选择 JC 课后学堂的 4 个理由`, statsAria: `信赖指标`, adultNoteAria: `成人语言课程`,
   };
@@ -715,14 +715,9 @@
     });
     document.title = META[LANG].title;
     if (metaDesc) metaDesc.setAttribute('content', META[LANG].desc);
-    // 모집 배너는 언어별 블로그 글로 보낸다.
-    const nonKo = (LANG !== 'ko');
+    // 윈터캠프 배너는 한글 글 하나로 연결한다.
     const enrolBanner = document.getElementById('enrolBanner');
-    if (enrolBanner) enrolBanner.href = (LANG === 'zh')
-      ? '/blog/fall-2026-afterschool-registration-zh.html'
-      : nonKo
-        ? '/blog/fall-2026-afterschool-registration-en.html'
-        : '/blog/fall-2026-afterschool-registration.html';
+    if (enrolBanner) enrolBanner.href = '/blog/winter-camp-2026.html';
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
     try { localStorage.setItem('jc-lang', LANG); } catch (e) {}
     window.__renderReviews && window.__renderReviews();   // 후기 라벨 다시
