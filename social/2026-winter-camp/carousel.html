@@ -66,6 +66,11 @@ html,body{margin:0;width:1080px;height:1440px;overflow:hidden;background:var(--c
 .pr.best{border-color:var(--red);background:#E6F2FB}
 .badge{display:table;background:var(--red);color:#fff;font-size:21px;font-weight:900;padding:6px 14px;border-radius:8px;margin-bottom:10px}
 .sub{margin-top:26px;font-size:25px;font-weight:700;color:var(--muted);line-height:1.5}
+/* 프로필 그리드 크롭 대비: 표지는 중앙 정렬 + 좌우 안전영역 */
+.cover1{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:92px 170px}
+.cover1 .brand{position:absolute;left:0;right:0;top:103px;justify-content:center}.cover1 .dots{display:none}.cover1 .num{display:none}
+.cover1 .eyebrow{margin:0 0 26px}.cover1 .title{font-size:76px;margin:0 0 34px}.cover1 .lead{font-size:34px}
+.cover1 .swipe{left:0;right:0;text-align:center}
 </style></head><body><main id="app"></main>
 <script>
 const N=7;
@@ -75,7 +80,7 @@ const num=`<div class="num">${slide} / ${N}</div>`;
 const dots=`<div class="dots">${Array.from({length:N},(_,i)=>`<i class="${i+1===slide?'on':''}"></i>`).join('')}</div>`;
 const IMG='../../web/blog/img/';
 const slides={
-1:`<section class="slide dark">${brand}${num}
+1:`<section class="slide dark cover1">${brand}${num}
   <div class="eyebrow">2026 JC WINTER CAMP ❄️</div>
   <h1 class="title">공부만 하기엔 아쉽고,<br>놀기만 하기엔<br>걱정되는 겨울방학</h1>
   <p class="lead">킨더 ~ Grade 6 데이 캠프<br>12월 21일 – 12월 31일</p>
@@ -92,11 +97,11 @@ const slides={
   <div class="top">${brand}<div style="font-size:23px;font-weight:800;opacity:.85">${slide} / ${N}</div></div>
   <div class="cap"><div class="eyebrow">KOREAN LUNCH</div><h1 class="title">도시락 걱정 없는 방학</h1></div>${dots}</section>`,
 4:`<section class="slide">${brand}${num}
-  <div class="eyebrow">LUNCH &amp; SNACK</div>
-  <h1 class="title">한식 점심 도시락과<br>간식, 무료</h1>
+  <div class="eyebrow">FREE LUNCH</div>
+  <h1 class="title">매일 한식 점심<br>도시락, 무료</h1>
   <div class="facts">
     <div class="fact"><div class="ic">🍱</div><div><strong>매일 한식 점심 도시락</strong><p>도시락을 싸 보내지 않으셔도 됩니다.</p></div></div>
-    <div class="fact"><div class="ic">🍪</div><div><strong>간식도 매일 제공</strong><p>점심과 간식 모두 추가 비용이 없습니다.</p></div></div>
+    <div class="fact"><div class="ic">💰</div><div><strong>추가 비용 없이 무료</strong><p>점심 도시락은 무료로 제공합니다.</p></div></div>
   </div>${dots}</section>`,
 5:`<section class="slide dark">${brand}${num}
   <div class="eyebrow">SAFE CARE</div>
@@ -111,9 +116,9 @@ const slides={
   <div class="eyebrow">DATES &amp; FEES</div>
   <h1 class="title">일정 및 비용</h1>
   <div class="price">
-    <div class="pr"><div><strong>12월 21일 – 24일</strong></div><b>$350</b></div>
-    <div class="pr"><div><strong>12월 28일 – 31일</strong></div><b>$350</b></div>
-    <div class="pr best"><div><span class="badge">전체 등록</span><strong>12월 21일 – 31일</strong><small>두 주 모두 참여</small></div><b>$600</b></div>
+    <div class="pr"><div><strong>12월 21일 – 24일</strong></div><b>$300</b></div>
+    <div class="pr"><div><strong>12월 28일 – 31일</strong></div><b>$300</b></div>
+    <div class="pr best"><div><span class="badge">전체 등록</span><strong>12월 21일 – 31일</strong><small>두 주 모두 참여</small></div><b>$550</b></div>
   </div>
   <p class="sub">※ 12월 25일(크리스마스)과 1월 1일(새해 첫날)은 공휴일로 운영하지 않습니다.</p>${dots}</section>`,
 7:`<section class="slide dark">${brand}${num}
