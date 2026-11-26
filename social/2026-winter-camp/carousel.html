@@ -71,6 +71,16 @@ html,body{margin:0;width:1080px;height:1440px;overflow:hidden;background:var(--c
 .cover1 .brand{position:absolute;left:0;right:0;top:103px;justify-content:center}.cover1 .dots{display:none}.cover1 .num{display:none}
 .cover1 .eyebrow{margin:0 0 26px}.cover1 .title{font-size:76px;margin:0 0 34px}.cover1 .lead{font-size:34px}
 .cover1 .swipe{left:0;right:0;text-align:center}
+.en,.en-h{display:block;font-weight:600;opacity:.78}
+.en{font-size:27px;margin-top:14px;line-height:1.4}
+.en-h{font-size:34px;line-height:1.25;letter-spacing:-.01em;margin-top:18px;font-weight:700;color:var(--red)}
+.dark .en-h{color:var(--amber)}.photo .en-h{color:#fff;opacity:.9;font-size:32px}
+.en-t{font-size:34px;line-height:1.35;font-weight:700;color:var(--amber);margin:0 0 30px}
+.fact p.e{color:var(--navy);font-weight:700;font-size:23px;margin-top:6px}
+.fact p.e+p{margin-top:4px;font-size:22px}
+.pr small{font-size:22px}.badge{font-size:19px}
+.cover1 .lead{font-size:30px}.cover1 .title{font-size:70px}
+.dark .contact div{font-size:30px}
 </style></head><body><main id="app"></main>
 <script>
 const N=7;
@@ -83,51 +93,52 @@ const slides={
 1:`<section class="slide dark cover1">${brand}${num}
   <div class="eyebrow">2026 JC WINTER CAMP ❄️</div>
   <h1 class="title">공부만 하기엔 아쉽고,<br>놀기만 하기엔<br>걱정되는 겨울방학</h1>
-  <p class="lead">킨더 ~ Grade 6 데이 캠프<br>12월 21일 – 12월 31일</p>
-  <div class="swipe">캠프 구성 보기 →</div>${dots}</section>`,
+  <p class="en-t">Too short to only study,<br>too long to only play</p>
+  <p class="lead">킨더 ~ Grade 6 데이 캠프 · 12월 21일 – 31일<span class="en">Kinder – Grade 6 Day Camp · Dec 21 – 31</span></p>
+  <div class="swipe">넘겨서 보기 · Swipe →</div>${dots}</section>`,
 2:`<section class="slide">${brand}${num}
   <div class="eyebrow">LEARN &amp; EXPLORE</div>
-  <h1 class="title">배움과 체험의<br>균형</h1>
+  <h1 class="title">배움과 체험의 균형<span class="en-h">A balance of learning and exploring</span></h1>
   <div class="facts">
-    <div class="fact"><div class="ic">📚</div><div><strong>주 3회 영어 · 수학 집중 학습</strong><p>방학에도 흐름이 끊기지 않도록.</p></div></div>
-    <div class="fact"><div class="ic">🔬</div><div><strong>주 1회 과학 &amp; 미술 현장체험</strong><p>오후 Field Trip으로 직접 보고 만들어 봅니다.</p></div></div>
+    <div class="fact"><div class="ic">📚</div><div><strong>주 3회 영어 · 수학 집중 학습</strong><p class="e">English &amp; math, 3 days a week</p><p>방학에도 흐름이 끊기지 않도록.</p></div></div>
+    <div class="fact"><div class="ic">🔬</div><div><strong>주 1회 과학 &amp; 미술 현장체험</strong><p class="e">Weekly science &amp; art field trip (afternoon)</p><p>오후 Field Trip으로 직접 보고 만들어 봅니다.</p></div></div>
   </div>${dots}</section>`,
 3:`<section class="slide photo">
   <img src="${IMG}camp-day1-0629-food.jpg"><div class="scrim"></div>
   <div class="top">${brand}<div style="font-size:23px;font-weight:800;opacity:.85">${slide} / ${N}</div></div>
-  <div class="cap"><div class="eyebrow">KOREAN LUNCH</div><h1 class="title">도시락 걱정 없는 방학</h1></div>${dots}</section>`,
+  <div class="cap"><div class="eyebrow">KOREAN LUNCH</div><h1 class="title">도시락 걱정 없는 방학<span class="en-h">No lunchbox to pack</span></h1></div>${dots}</section>`,
 4:`<section class="slide">${brand}${num}
   <div class="eyebrow">FREE LUNCH</div>
-  <h1 class="title">매일 한식 점심<br>도시락, 무료</h1>
+  <h1 class="title">매일 한식 점심 도시락, 무료<span class="en-h">Free Korean lunch every day</span></h1>
   <div class="facts">
-    <div class="fact"><div class="ic">🍱</div><div><strong>매일 한식 점심 도시락</strong><p>도시락을 싸 보내지 않으셔도 됩니다.</p></div></div>
-    <div class="fact"><div class="ic">💰</div><div><strong>추가 비용 없이 무료</strong><p>점심 도시락은 무료로 제공합니다.</p></div></div>
+    <div class="fact"><div class="ic">🍱</div><div><strong>매일 한식 점심 도시락</strong><p class="e">A Korean-style lunch, every day</p><p>도시락을 싸 보내지 않으셔도 됩니다.</p></div></div>
+    <div class="fact"><div class="ic">💰</div><div><strong>추가 비용 없이 무료</strong><p class="e">Free of charge</p><p>점심 도시락은 무료로 제공합니다.</p></div></div>
   </div>${dots}</section>`,
 5:`<section class="slide dark">${brand}${num}
   <div class="eyebrow">SAFE CARE</div>
-  <h1 class="title">오전 8:30부터<br>오후 6:00까지</h1>
-  <p class="lead">출근 시간에 맞춰 일찍 맡기고,<br>퇴근 후 데리러 오실 수 있습니다.</p>
+  <h1 class="title">오전 8:30부터<br>오후 6:00까지<span class="en-h">8:30 am – 6:00 pm</span></h1>
+  <p class="lead">출근 시간에 맞춰 일찍 맡기고, 퇴근 후 데리러 오실 수 있습니다.<span class="en">Drop off early, pick up after work.</span></p>
   <div class="contact">
-    <div><span>DROP-OFF</span>오전 8:30부터</div>
-    <div><span>CAMP ENDS</span>오후 6:00</div>
-    <div><span>LATE PICK UP</span>until 6:30pm</div>
+    <div><span>DROP-OFF</span>오전 8:30부터 · from 8:30 am</div>
+    <div><span>CAMP ENDS</span>오후 6:00 · 6:00 pm</div>
+    <div><span>LATE PICK UP</span>until 6:30 pm</div>
   </div>${dots}</section>`,
 6:`<section class="slide">${brand}${num}
   <div class="eyebrow">DATES &amp; FEES</div>
-  <h1 class="title">일정 및 비용</h1>
+  <h1 class="title">일정 및 비용<span class="en-h">Dates &amp; fees</span></h1>
   <div class="price">
-    <div class="pr"><div><strong>12월 21일 – 24일</strong></div><b>$300</b></div>
-    <div class="pr"><div><strong>12월 28일 – 31일</strong></div><b>$300</b></div>
-    <div class="pr best"><div><span class="badge">전체 등록</span><strong>12월 21일 – 31일</strong><small>두 주 모두 참여</small></div><b>$550</b></div>
+    <div class="pr"><div><strong>12월 21일 – 24일</strong><small>Dec 21 – 24</small></div><b>$300</b></div>
+    <div class="pr"><div><strong>12월 28일 – 31일</strong><small>Dec 28 – 31</small></div><b>$300</b></div>
+    <div class="pr best"><div><span class="badge">전체 등록 · Full session</span><strong>12월 21일 – 31일</strong><small>Dec 21 – 31 · 두 주 모두 / both weeks</small></div><b>$550</b></div>
   </div>
-  <p class="sub">※ 12월 25일(크리스마스)과 1월 1일(새해 첫날)은 공휴일로 운영하지 않습니다.</p>${dots}</section>`,
+  <p class="sub">※ 12월 25일(크리스마스)과 1월 1일(새해 첫날)은 공휴일로 운영하지 않습니다.<br>No camp on Dec 25 (Christmas) and Jan 1 (New Year’s Day).</p>${dots}</section>`,
 7:`<section class="slide dark">${brand}${num}
-  <div class="eyebrow">선착순 등록</div>
-  <h1 class="title">자리가 있을 때<br>문의해 주세요</h1>
-  <p class="lead">등록은 선착순으로 진행됩니다.<br>궁금하신 점은 편하게 연락 주세요.</p>
+  <div class="eyebrow">선착순 · FIRST COME, FIRST SERVED</div>
+  <h1 class="title">자리가 있을 때<br>문의해 주세요<span class="en-h">Register while spots last</span></h1>
+  <p class="lead">등록은 선착순으로 진행됩니다. 궁금하신 점은 편하게 연락 주세요.<span class="en">Questions? Message or call us any time.</span></p>
   <div class="contact">
     <div><span>PHONE</span>778-258-2223</div>
-    <div><span>KAKAOTALK</span>카카오톡 오픈채팅 상담</div>
+    <div><span>KAKAOTALK</span>카카오톡 오픈채팅 · Open chat</div>
     <div><span>WEBSITE</span>jcafterschool.ca</div>
   </div>
   <div class="location">#130 – 1140 Austin Ave, Coquitlam, BC</div>${dots}</section>`
