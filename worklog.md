@@ -1,3 +1,8 @@
+## 2026-11-30 — Search Console 이벤트 구조화 데이터 경고: offers.availability 누락
+
+- **요청**: GSC 메일 "‘availability’ 입력란이 누락되었습니다.(경로: offers)"
+- **결과**: 전체 JSON-LD 검사 → Event 중 누락은 `blog/summer-camp-2026.html` Youth(시간당 $18) offer 1건. `LimitedAvailability` 추가(Kids offer 와 동일), 커밋 `5da2e3a`. 홈 `hasOfferCatalog` 의 Offer 3개도 availability 없음 — Event 아님이라 이번 경고와 무관, 손대지 않음. GSC 에서 "수정 결과 확인" 은 사용자 몫.
+
 ## 2026-11-25 — Search Console 이벤트 구조화 데이터 경고 수정
 
 - **요청**: Search Console "이벤트 구조화된 데이터" 경고 2건(`performer` 누락, `offers.validFrom` 누락) 수정
